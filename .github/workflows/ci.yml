@@ -26,7 +26,7 @@ jobs:
           LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean > ../axioms.out
           cat ../axioms.out
           ! grep -iE "sorryAx|custom|unsafe" ../axioms.out
-          ! grep -E "\bsorry\b|\bnative_decide\b|\baxiom\b" SpectralSwitchMemory.lean
+          python3 -c 'import re, pathlib; s = pathlib.Path("SpectralSwitchMemory.lean").read_text(); s = re.sub(r"/-.*?-/", "", s, flags=re.S); s = re.sub(r"--.*", "", s); assert not re.search(r"\b(sorry|native_decide|axiom)\b", s)'
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
