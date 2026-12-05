@@ -1,0 +1,54 @@
+name: Formal & Symbolic Verification CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  lean4-and-sympy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build & audit Lean 4.36.0 formalization (0 warnings, 0 sorry, 0 custom axioms)
+        run: |
+          lean --version
+          cd lean
+          lean -DwarningAsError=true -o SpectralSwitchMemory.olean SpectralSwitchMemory.lean
+          LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean > ../axioms.out
+          cat ../axioms.out
+          ! grep -iE "sorryAx|custom|unsafe" ../axioms.out
+          ! grep -E "\bsorry\b|\bnative_decide\b|\baxiom\b" SpectralSwitchMemory.lean
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install verification dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install sympy pytest numpy scipy
+
+      - name: Run AST-audited zero-float SymPy test suite (-W error)
+        run: |
+          PYTHONPATH=. pytest -W error -v tests/test_zero_float.py
+          python verification/verify_zero_float.py
+
+      - name: Run separated numerical adversarial stress tests
+        run: |
+          python verification/numerical_stress_test.py
+
+      - name: Audit zero legacy archive or invalid identifier strings across repository
+        run: |
+          ! grep -rnI -iE "vi[x]ra" README.md VERIFICATION.md CITATION.cff paper.tex references.bib paper.txt lean/ verification/ tests/ figures/ data/
+          ! grep -rnI -E "0009-0006-7494-[9]040" README.md VERIFICATION.md CITATION.cff paper.tex references.bib paper.txt lean/ verification/ tests/
+          ! grep -rnI -iE "barce[l]ona" README.md VERIFICATION.md CITATION.cff paper.tex references.bib paper.txt lean/ verification/ tests/

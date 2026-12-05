@@ -1,0 +1,609 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=1.10in, right=0.98in, top=0.98in, bottom=1.00in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{limitation}[theorem]{Limitation}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\degMcM}{\deg_{\mathrm{McM}}}
+
+\title{\textbf{Every Spectral Switch Costs Memory:\\
+Sharp Robust Wigner--Smith Speed Limits\\
+for Passive Quantum Networks}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Exact interpolation can force the internal degree of a passive network, but laboratory calibrations are approximate. We prove a sharp frequency-domain speed limit that requires neither exact transmission zeros nor analytic continuation away from the measured frequency axis. Let $S : \T \to U(N)$ be an absolutely continuous unitary scattering path with Hermitian Wigner--Smith generator $Q(\theta) = -i S(e^{i\theta})^* \partial_\theta S(e^{i\theta})$, and assume the passive monotone class $Q(\theta) \succeq 0$ almost everywhere. Suppose a fixed $k$-dimensional input subspace ($1 \le k \le N$) is routed approximately into one output sector $R_A$ at one endpoint of a frequency arc $I$ and into its orthogonal complement $R_B = I_N - R_A$ at the other, with amplitude leakages $\varepsilon_p, \varepsilon_s \in [0,1]$. Define the robust canonical-angle gap
+\[
+\alpha(\varepsilon_p,\varepsilon_s) = \Bigl[\frac{\pi}{2} - \arcsin\varepsilon_p - \arcsin\varepsilon_s\Bigr]_+,
+\]
+which is strictly positive if and only if $\varepsilon_p^2 + \varepsilon_s^2 < 1$. Every such transition obeys
+\[
+\int_I \tr Q(\theta)\,d\theta \ge 2k\alpha, \qquad
+\int_I \lambda_{\max}(Q(\theta))\,d\theta \ge 2\alpha,
+\]
+and over any arc of length $\Delta = |I| > 0$,
+\[
+\esssup_{\theta\in I}\tr Q(\theta) \ge \frac{2k\alpha}{\Delta}, \qquad
+\esssup_{\theta\in I}\lambda_{\max}(Q(\theta)) \ge \frac{2\alpha}{\Delta}.
+\]
+Without positivity ($Q$ merely Hermitian), the trace-norm bound $\int_I \|Q\|_1\,d\theta \ge 2k\alpha$ and the spectral-spread bound $\int_I (\lambda_{\max}(Q)-\lambda_{\min}(Q))\,d\theta \ge 2\alpha$ still hold, whereas $\int_I \|Q\|_{\op}\,d\theta \ge \alpha$ has sharp constant $1$; positivity $Q \succeq 0$ supplies both the topological trace replacement $\|Q\|_1 = \tr Q$ and the factor-of-two proper-delay sharpening by enforcing $\lambda_{\min}(Q)\ge 0$. Costs add over pairwise interior-disjoint frequency arcs. For a causal rational inner network (analytic on $\overline{\D}$, unitary on $\T$) of McMillan degree $n$, $\int_\T \tr Q\,d\theta = 2\pi n$; hence $M \ge 1$ alternating pass/stop pairs at strictly admissible leakages ($\varepsilon_p^2+\varepsilon_s^2<1$) enforce
+\[
+n \ge \max\!\left\{k,\; M,\; \left\lceil \frac{2Mk}{\pi}\,\alpha(\varepsilon_p,\varepsilon_s)\right\rceil\right\},
+\]
+recovering $n \ge Mk$ at zero error (and across the full interferometric subclass at every strictly admissible leakage). An explicit $2k$-port interferometric family of degree $Mk$ saturates the global zero-error law and all four local finite-error delay bounds for every $k, M \ge 1$ and every strictly admissible $(\varepsilon_p,\varepsilon_s)$, proving all constants optimal. A fail-closed tomography rule propagates operator-norm measurement error into certified delay and degree lower bounds, and a corrected reservoir-coupling analysis isolates the selected-$V$ channel rate operator $\Gamma_{G,V}$ (with an explicit $m>k$ counterexample showing why unprojected $\Gamma_G$ fails). Core algebraic, spectral-spread, reflection, interferometric, tomography-monotonicity, and counterexample certificates are machine-checked in standalone zero-Mathlib Lean~4.36.0 (27 audited declarations, 0 \texttt{sorry}, 0 warnings, 0 custom axioms), complemented by an AST-audited zero-float SymPy verifier and a separated numerical stress-test suite archived at \url{https://github.com/lluiseriksson/spectral-switch-wigner-smith-memory-v2} (tag \texttt{v1.0.0}).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Wigner--Smith time delay; McMillan degree; passive quantum networks; approximate spectral routing; Grassmannian; rational inner functions; robust interpolation.\\
+\noindent\textbf{Canonical AIRR Record:} \url{https://airr.science/papers/ARR-2026-6352FQW52B9AGB8Z/} (version 2).\\
+\noindent\textbf{Verification Artifact:} \url{https://github.com/lluiseriksson/spectral-switch-wigner-smith-memory-v2} (tag \texttt{v1.0.0}, MIT License).
+
+\section{The result in one picture}
+
+A passive linear network may direct the same input channel toward different output sectors at different frequencies. This behavior underlies spectral multiplexing, selective bath routing, and frequency-dependent placement of an operational system--environment boundary. The ideal specification is binary:
+\[
+\text{pass: input subspace lies in sector } A, \qquad \text{stop: it lies in sector } B = A^\perp.
+\]
+Real scattering measurements certify only finite amplitude leakage. The central question is therefore not how many exact transmission zeros a transfer function possesses, but how far its \emph{output subspace must travel} on the Grassmann manifold as frequency varies.
+
+The answer is a sharp geometric action law. Let $\mathcal{X}(\theta)$ denote the rank-$k$ output subspace generated by the chosen $k$ orthonormal input directions at frequency angle $\theta$. An approximate pass-to-stop transition separates the endpoint subspaces by at least $k\alpha$ in the trace-angular Grassmann metric and by at least $\alpha$ in the maximum-angular metric. The Wigner--Smith matrix $Q(\theta) = -i S(\theta)^* S'(\theta)$ supplies the angular velocity, and two universal off-diagonal block inequalities convert that velocity into Wigner--Smith cost:
+\begin{equation}\label{eq:picture}
+\underbrace{2k\alpha}_{\text{required routing motion}}
+\;\le\;
+\underbrace{\int_I \tr Q(\theta)\,d\theta}_{\text{Wigner--Smith memory on the arc}}.
+\end{equation}
+The largest proper delay $\lambda_{\max}(Q(\theta))$ controls the same transition without the multiplicity factor $k$. Narrow spectral switches consequently require large essential-supremum proper delays.
+
+The distinction from the exact calibration law in \cite{eriksson2026lossless} is structural. That law counts exact transmission zeros and yields one unit of McMillan degree per lossless direction even when calibrated frequencies cluster arbitrarily closely. Approximate samples alone cannot sustain a zero count. The present result replaces exactness by an \emph{ordered routing pattern}: approximately pass and approximately stop frequencies must alternate. It recovers the exact coefficient $Mk$ at zero error and remains quantitative at finite error using exclusively boundary-frequency data, with no analytic continuation or pole fitting.
+
+Our main contributions in this revised version are:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item a nonrational Wigner--Smith action and essential-supremum peak-delay theorem for every absolutely continuous unitary path with $Q \succeq 0$ (Theorem~\ref{thm:one-arc}), together with an exact signed-delay and spectral-spread analysis for general indefinite Hermitian generators (Lemma~\ref{lem:block} and Remark~\ref{rem:signed});
+\item additive bounds over pairwise interior-disjoint frequency arcs (Theorem~\ref{thm:additive});
+\item a robust McMillan-degree certificate for causal rational inner networks (Corollary~\ref{cor:degree}), strengthened by complementary algebraic rank and trigonometric zero-counting floors $n \ge \max\{k, M, \lceil 2Mk\alpha/\pi \rceil\}$ and a monotone-eigenphase proof of $n \ge Mk$ on the interferometric subclass (Proposition~\ref{prop:algebraic-floors});
+\item explicit equality constructions in every rank $k \ge 1$, order $M \ge 1$, and strictly admissible error pair $\varepsilon_p^2 + \varepsilon_s^2 < 1$ (Propositions~\ref{prop:local-eq} and \ref{prop:global-eq});
+\item a fail-closed tomography-to-certificate rule with explicit hypotheses for each completion class (Section~\ref{sec:tomography}), plus a rigorous selected-subspace reservoir-rate analysis with an explicit $m>k$ counterexample for unprojected coupling (Section~\ref{sec:reservoirs}); and
+\item a three-layer verification architecture comprising standalone zero-Mathlib Lean~4.36.0 proofs (27 audited declarations), an AST-audited zero-float SymPy verifier, and a separated numerical stress-test suite (Section~\ref{sec:audit}).
+\end{enumerate}
+
+\section{Setup and operational data}
+
+\subsection{Scattering path, input isometries, and complementary sectors}
+
+Let $1 \le k \le m \le N$ be positive integers, and let $S : \T \to U(N)$ be an absolutely continuous unitary-valued scattering path on the unit circle $\T = \{e^{i\theta} : \theta \in [-\pi,\pi)\}$. Unwrapping angles on real intervals, we write $S(\theta)$ for $S(e^{i\theta})$. Because $S$ is absolutely continuous, its derivative $S'(\theta)$ exists almost everywhere and belongs to $L^1$. Define the Wigner--Smith time-delay matrix
+\begin{equation}\label{eq:ws-def}
+Q(\theta) = -i S(\theta)^* S'(\theta) \qquad \text{for a.e.\ } \theta.
+\end{equation}
+Differentiating $S(\theta)^* S(\theta) = I_N$ shows that $Q(\theta) = Q(\theta)^*$ is Hermitian almost everywhere. Our passive monotone class assumes
+\begin{equation}\label{eq:positivity}
+Q(\theta) \succeq 0 \qquad \text{for a.e.\ } \theta.
+\end{equation}
+Every \emph{causal rational inner} $N \times N$ matrix function $S(z)$---meaning rational, analytic on the closed unit disk $\overline{\D}$ (all poles strictly outside $\overline{\D}$), and unitary on $\T$---belongs to this class: in a Blaschke--Potapov factorization \cite{potapov1955,alpay2016}, each rank-one factor $B_r(z) = I_N + \bigl(\frac{z-a_r}{1-\bar{a}_r z} - 1\bigr) u_r u_r^*$ ($|a_r|<1$, $\|u_r\|=1$) contributes a positive Poisson kernel $(1-|a_r|^2)|e^{i\theta}-a_r|^{-2} u_r u_r^* \succeq 0$, and the product rule preserves positivity by unitary conjugation.
+
+Let $J : \C^m \to \C^N$ be an isometry ($J^* J = I_m$) embedding the $m$ input ports of interest, and let $V : \C^k \to \C^m$ be an isometry ($V^* V = I_k$) selecting a fixed $k$-dimensional input subspace. Then $JV : \C^k \to \C^N$ is an isometry ($(JV)^* (JV) = I_k$). The selected input projection in $\C^N$ and its routed output frame are
+\begin{equation}\label{eq:frame}
+P_0 = J V V^* J^*, \qquad X(\theta) = S(\theta) J V.
+\end{equation}
+Because $S(\theta) \in U(N)$ and $J, V$ are isometries, $P_0$ is an orthogonal projection of rank $k$, $X(\theta)^* X(\theta) = I_k$, and $\Pi(\theta) = X(\theta) X(\theta)^* = S(\theta) P_0 S(\theta)^*$ is the rank-$k$ orthogonal projection onto the routed output subspace $\mathcal{X}(\theta) = \ran X(\theta) \in \Gr(k, \C^N)$.
+
+Partition the output ports into two complementary sectors via orthogonal projections $R_A, R_B$ on $\C^N$ satisfying
+\begin{equation}\label{eq:sectors}
+R_A = R_A^* = R_A^2, \qquad R_B = R_B^* = R_B^2, \qquad R_A + R_B = I_N, \qquad R_A R_B = 0.
+\end{equation}
+These sectors may denote signal versus loss, two distinct reservoirs, two spatial port banks, or two readout classes. No reciprocity, transpose symmetry, or frequency-independent channel eigenbasis is assumed for $S$.
+
+\subsection{Approximate routing specifications and admissible leakage cones}
+
+At a pass angle $p$ and a stop angle $s$, suppose the worst-case amplitude leakages satisfy
+\begin{equation}\label{eq:leakages}
+\|R_B X(p)\|_{\op} \le \varepsilon_p, \qquad \|R_A X(s)\|_{\op} \le \varepsilon_s, \qquad \varepsilon_p, \varepsilon_s \in [0, 1].
+\end{equation}
+The squared quantities $\varepsilon_p^2, \varepsilon_s^2$ bound the worst-case leaked power across unit vectors in the selected input subspace. Define the robust canonical-angle gap
+\begin{equation}\label{eq:alpha}
+\alpha(\varepsilon_p, \varepsilon_s) = \Bigl[\frac{\pi}{2} - \arcsin\varepsilon_p - \arcsin\varepsilon_s\Bigr]_+,
+\end{equation}
+where $[x]_+ = \max\{0, x\}$. We call $(\varepsilon_p, \varepsilon_s) \in [0,1]^2$ an \emph{admissible error pair}, and call it \emph{strictly admissible} when $\alpha(\varepsilon_p, \varepsilon_s) > 0$.
+
+\begin{proposition}[Algebraic characterization of strict admissibility and port count]\label{prop:admissible}
+Let $(\varepsilon_p, \varepsilon_s) \in [0,1]^2$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item The following are equivalent:
+\[
+\alpha(\varepsilon_p, \varepsilon_s) > 0
+\;\Longleftrightarrow\;
+\arcsin\varepsilon_p + \arcsin\varepsilon_s < \frac{\pi}{2}
+\;\Longleftrightarrow\;
+\varepsilon_p^2 + \varepsilon_s^2 < 1.
+\]
+Under strict admissibility, setting $\rho = \sin(\arcsin\varepsilon_p + \arcsin\varepsilon_s) = \varepsilon_p\sqrt{1-\varepsilon_s^2} + \varepsilon_s\sqrt{1-\varepsilon_p^2} \in [0,1)$, we have $\sin\alpha = \sqrt{1-\varepsilon_p^2}\sqrt{1-\varepsilon_s^2} - \varepsilon_p\varepsilon_s > 0$, $\cos\alpha = \rho$, and $\rho^2 + \sin^2\alpha = 1$.
+\item If \eqref{eq:sectors}--\eqref{eq:leakages} hold with $\varepsilon_p < 1$ and $\varepsilon_s < 1$ (in particular, under strict admissibility), then $\rank(R_A) \ge k$, $\rank(R_B) \ge k$, and necessarily $N \ge 2k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (a), $\arcsin\varepsilon_p + \arcsin\varepsilon_s < \pi/2$ holds if and only if $\arcsin\varepsilon_p < \pi/2 - \arcsin\varepsilon_s = \arccos\varepsilon_s$. Because $\sin$ is strictly increasing on $[0, \pi/2]$, this is equivalent to $\varepsilon_p < \sqrt{1-\varepsilon_s^2}$, i.e., $\varepsilon_p^2 + \varepsilon_s^2 < 1$. The trigonometric formulas follow from the angle-addition identities and the polynomial factorization
+$(1-\varepsilon_p^2)(1-\varepsilon_s^2) - \varepsilon_p^2 \varepsilon_s^2 = 1 - \varepsilon_p^2 - \varepsilon_s^2$.
+
+For (b), $X(p)^* X(p) = I_k$ and $R_A + R_B = I_N$ give $(R_A X(p))^* (R_A X(p)) = I_k - (R_B X(p))^* (R_B X(p)) \succeq (1 - \varepsilon_p^2) I_k \succ 0$ whenever $\varepsilon_p < 1$, so $\rank(R_A) \ge \rank(R_A X(p)) = k$. Symmetrically $\rank(R_B) \ge k$ when $\varepsilon_s < 1$. Hence $N = \rank(R_A) + \rank(R_B) \ge 2k$.
+\end{proof}
+
+\section{Three geometric lemmas}
+
+The proof cleanly separates endpoint subspace geometry, Grassmannian curve length, and off-diagonal block inequalities for Hermitian and positive semidefinite Wigner--Smith generators.
+
+\begin{lemma}[Leakage separates the endpoint subspaces]\label{lem:endpoint}
+Under \eqref{eq:sectors}--\eqref{eq:leakages}, every canonical angle $\beta_j \in [0, \pi/2]$ ($j = 1, \dots, k$) between $\mathcal{X}(p)$ and $\mathcal{X}(s)$ satisfies $\beta_j \ge \alpha(\varepsilon_p, \varepsilon_s)$.
+\end{lemma}
+
+\begin{proof}
+If $\varepsilon_p^2 + \varepsilon_s^2 \ge 1$, then $\alpha(\varepsilon_p,\varepsilon_s) = 0$ and the bound is trivial. Assume $\varepsilon_p^2 + \varepsilon_s^2 < 1$. For arbitrary unit vectors $u, v \in \C^k$, set $a = \|R_B X(p) u\| \le \varepsilon_p$ and $b = \|R_A X(s) v\| \le \varepsilon_s$. Since $X(p), X(s)$ are isometries and $R_A + R_B = I_N$ with $R_A R_B = 0$,
+\[
+\|R_A X(p) u\| = \sqrt{1 - a^2}, \qquad \|R_B X(s) v\| = \sqrt{1 - b^2}.
+\]
+Splitting $\langle X(p)u, X(s)v \rangle = \langle R_A X(p)u, R_A X(s)v \rangle + \langle R_B X(p)u, R_B X(s)v \rangle$ and applying Cauchy--Schwarz yields
+\[
+|\langle X(p)u, X(s)v \rangle|
+\le \sqrt{1 - a^2}\, b + a\sqrt{1 - b^2}
+= \sin(\arcsin a + \arcsin b)
+\le \sin(\arcsin\varepsilon_p + \arcsin\varepsilon_s) = \rho,
+\]
+because $\arcsin a + \arcsin b \le \arcsin\varepsilon_p + \arcsin\varepsilon_s < \pi/2$ and $\sin$ is increasing on $[0, \pi/2]$. Taking the supremum over unit $u, v \in \C^k$ gives $\|X(p)^* X(s)\|_{\op} \le \rho = \cos\alpha$. Since the singular values of $X(p)^* X(s)$ are $\cos\beta_1, \dots, \cos\beta_k$ \cite{qiu2005}, every canonical angle obeys $\beta_j \ge \arccos\rho = \alpha$.
+\end{proof}
+
+Next, define the off-diagonal generator block in the moving scattering frame:
+\begin{equation}\label{eq:B-def}
+B(\theta) = (I_N - P_0) Q(\theta) P_0.
+\end{equation}
+For an interval $I = [\theta_0, \theta_1]$, define the trace-angular and max-angular Grassmann path lengths
+\begin{equation}\label{eq:lengths}
+L_1(\mathcal{X}; I) = \int_I \|B(\theta)\|_1\,d\theta, \qquad
+L_\infty(\mathcal{X}; I) = \int_I \|B(\theta)\|_{\op}\,d\theta,
+\end{equation}
+where $\|M\|_1 = \tr\sqrt{M^* M}$ is the trace (nuclear) norm and $\|M\|_{\op} = \sigma_1(M)$ is the spectral operator norm. Note that $\rank B(\theta) \le k$.
+
+\begin{lemma}[Grassmann distance is bounded by off-diagonal path length]\label{lem:grassmann}
+Let $S : I \to U(N)$ be absolutely continuous on $I = [\theta_0, \theta_1]$, and let $\beta_1 \ge \cdots \ge \beta_k \ge 0$ be the canonical angles between $\mathcal{X}(\theta_0)$ and $\mathcal{X}(\theta_1)$. Then
+\begin{equation}\label{eq:grassmann}
+\sum_{j=1}^k \beta_j \le L_1(\mathcal{X}; I), \qquad \max_{1 \le j \le k} \beta_j \le L_\infty(\mathcal{X}; I).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Differentiating $\Pi(\theta) = S(\theta) P_0 S(\theta)^*$ using $S'(\theta) = i S(\theta) Q(\theta)$ gives, for almost every $\theta \in I$,
+\[
+\Pi'(\theta) = i S(\theta) [Q(\theta), P_0] S(\theta)^*.
+\]
+Relative to the orthogonal decomposition $\ran(P_0) \oplus \ran(I_N - P_0)$, the commutator satisfies
+\[
+S(\theta)^* \Pi'(\theta) S(\theta) = i[Q(\theta), P_0] = \begin{pmatrix} 0 & -i B(\theta)^* \\ i B(\theta) & 0 \end{pmatrix},
+\]
+so $\Pi'(\theta)$ itself has \emph{two} copies of the singular values $\sigma_1(B(\theta)), \dots, \sigma_k(B(\theta))$ (hence $\|\Pi'(\theta)\|_1 = 2\|B(\theta)\|_1$ and $\|\Pi'(\theta)\|_{\op} = \|B(\theta)\|_{\op}$). Multiplying on the left by $I_N - \Pi(\theta) = S(\theta)(I_N - P_0)S(\theta)^*$ isolates a \emph{single} copy:
+\[
+(I_N - \Pi(\theta))\Pi'(\theta) = i S(\theta)(I_N - P_0)(Q(\theta) P_0 - P_0 Q(\theta)) S(\theta)^* = i S(\theta) B(\theta) S(\theta)^*.
+\]
+For any two rank-$k$ orthogonal projections $\Pi, \widetilde{\Pi}$ onto $\mathcal{X}, \widetilde{\mathcal{X}} \in \Gr(k, \C^N)$, the nonzero singular values of $(I_N - \Pi)\widetilde{\Pi}$ are precisely the sines $\sin\beta_1(\mathcal{X}, \widetilde{\mathcal{X}}), \dots, \sin\beta_k(\mathcal{X}, \widetilde{\mathcal{X}})$ of the canonical angles \cite{qiu2005,edelman1998}. At every point $\theta \in I$ where $S$ is differentiable (a.e.\ $\theta \in I$),
+\[
+(I_N - \Pi(\theta)) \Pi(\theta + h)
+= (I_N - \Pi(\theta))\bigl(\Pi(\theta) + h \Pi'(\theta) + o(h)\bigr)
+= i h S(\theta) B(\theta) S(\theta)^* + o(h).
+\]
+By Weyl's singular-value perturbation inequality \cite[Section~III.2]{bhatia1997}, for each $j = 1, \dots, k$,
+\[
+\lim_{h \to 0^+} \frac{\sin\beta_j(\mathcal{X}(\theta), \mathcal{X}(\theta+h))}{h}
+= \sigma_j\bigl(i S(\theta) B(\theta) S(\theta)^*\bigr)
+= \sigma_j(B(\theta)).
+\]
+Since $\beta / \sin\beta \to 1$ as $\beta \to 0^+$, the same limit holds for $\beta_j(\mathcal{X}(\theta), \mathcal{X}(\theta+h))/h$.
+
+For any symmetric gauge function $\Phi$ on $\R^k$, Qiu, Zhang, and Li \cite[Theorem~3.3]{qiu2005} prove that $d_\Phi(\mathcal{X}, \mathcal{Y}) = \Phi(\beta_1(\mathcal{X},\mathcal{Y}), \dots, \beta_k(\mathcal{X},\mathcal{Y}))$ is a unitarily invariant metric on $\Gr(k, \C^N)$. In particular, $\Phi_1(\beta) = \sum_{j=1}^k \beta_j$ and $\Phi_\infty(\beta) = \max_j \beta_j$ define metrics whose local distance satisfies $d_\Phi(\mathcal{X}(s), \mathcal{X}(t)) \le C_\Phi \|\Pi(s) - \Pi(t)\|_{\op} \le 2 C_\Phi \int_s^t \|S'(\tau)\|_{\op}\,d\tau$ on small steps (since $\beta \le \frac{\pi}{2}\sin\beta = \frac{\pi}{2}\|(I-\Pi)\widetilde{\Pi}\|_{\op} \le \frac{\pi}{2}\|\Pi-\widetilde{\Pi}\|_{\op}$). Thus $\theta \mapsto \mathcal{X}(\theta)$ is an absolutely continuous curve in the metric space $(\Gr(k,\C^N), d_\Phi)$ with metric derivative $|\mathcal{X}'|_{d_\Phi}(\theta) = \Phi(\sigma_1(B(\theta)), \dots, \sigma_k(B(\theta)))$ for a.e.\ $\theta$. By the fundamental metric-length theorem for absolutely continuous curves \cite[Theorem~4.1.6]{ambrosio2004},
+\[
+d_\Phi(\mathcal{X}(\theta_0), \mathcal{X}(\theta_1)) \le \int_{\theta_0}^{\theta_1} |\mathcal{X}'|_{d_\Phi}(\theta)\,d\theta = \int_{\theta_0}^{\theta_1} \Phi\bigl(\sigma_1(B(\theta)), \dots, \sigma_k(B(\theta))\bigr)\,d\theta.
+\]
+Specializing to $\Phi_1$ and $\Phi_\infty$ yields \eqref{eq:grassmann}.
+\end{proof}
+
+\begin{lemma}[Sharp off-diagonal block bounds: Hermitian vs.\ positive generators]\label{lem:block}
+Let $Q \in \C^{N \times N}$ be Hermitian, let $P_0$ be a rank-$k$ orthogonal projection ($1 \le k \le N-1$), and set $B = (I_N - P_0) Q P_0$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=3pt]
+\item \emph{General Hermitian $Q$ (no positivity required):}
+\begin{equation}\label{eq:block-herm}
+2\|B\|_1 \le \|Q\|_1, \qquad
+2\|B\|_{\op} \le \lambda_{\max}(Q) - \lambda_{\min}(Q) \le 2\|Q\|_{\op}.
+\end{equation}
+All three constants in \eqref{eq:block-herm} are sharp across Hermitian matrices: in particular, $\|B\|_{\op} \le \|Q\|_{\op}$ cannot be improved to $2\|B\|_{\op} \le \|Q\|_{\op}$ without a spectral lower bound.
+\item \emph{Positive semidefinite $Q \succeq 0$:}
+\begin{equation}\label{eq:block-psd}
+2\|B\|_1 \le \tr Q, \qquad 2\|B\|_{\op} \le \lambda_{\max}(Q).
+\end{equation}
+Both constants in \eqref{eq:block-psd} are simultaneously sharp whenever $N \ge 2k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), let $U = 2P_0 - I_N$. Then $U^* = U$ and $U^2 = I_N$, so $U$ is a Hermitian unitary reflection. Direct expansion gives
+\[
+Q - U Q U = 2\bigl(P_0 Q (I_N - P_0) + (I_N - P_0) Q P_0\bigr) = 2(B^* + B).
+\]
+Because $B$ maps $\ran(P_0)$ into $\ran(I_N - P_0)$ and $B^*$ maps $\ran(I_N - P_0)$ into $\ran(P_0)$, the block-off-diagonal Hermitian matrix $B + B^*$ has singular values equal to two copies of the singular values of $B$. Hence $\|B + B^*\|_1 = 2\|B\|_1$. By the triangle inequality and unitary invariance of the trace norm,
+\[
+2\|B\|_1 = \|B + B^*\|_1 = \frac{1}{2}\|Q - U Q U\|_1 \le \frac{1}{2}\bigl(\|Q\|_1 + \|U Q U\|_1\bigr) = \|Q\|_1.
+\]
+For the operator-norm spectral-spread bound, set $c = \frac{1}{2}(\lambda_{\max}(Q) + \lambda_{\min}(Q))$. Subtracting the scalar multiple $c I_N$ does not alter the off-diagonal block $B = (I_N - P_0)(Q - c I_N) P_0$, while the spectrum of $Q - c I_N$ lies in $\bigl[-\frac{\lambda_{\max}(Q)-\lambda_{\min}(Q)}{2},\, \frac{\lambda_{\max}(Q)-\lambda_{\min}(Q)}{2}\bigr]$. Therefore
+\[
+\|B\|_{\op} = \|(I_N - P_0)(Q - c I_N) P_0\|_{\op} \le \|Q - c I_N\|_{\op} = \frac{\lambda_{\max}(Q) - \lambda_{\min}(Q)}{2} \le \|Q\|_{\op}.
+\]
+Sharpness of all three inequalities in \eqref{eq:block-herm}---and failure of $2\|B\|_{\op} \le \|Q\|_{\op}$ for indefinite $Q$---is witnessed by the $2k \times 2k$ Hermitian unitary reflection block $Q = \begin{pmatrix} 0 & I_k \\ I_k & 0 \end{pmatrix}$ relative to $P_0 = \operatorname{diag}(I_k, 0)$: here $\lambda_{\max}(Q) = 1$, $\lambda_{\min}(Q) = -1$, $\|Q\|_{\op} = 1$, $\|Q\|_1 = 2k$, $\|B\|_{\op} = 1$, and $\|B\|_1 = k$, so $2\|B\|_1 = \|Q\|_1$, $2\|B\|_{\op} = \lambda_{\max}(Q) - \lambda_{\min}(Q) = 2$, and $\|B\|_{\op} = \|Q\|_{\op} = 1$.
+
+For (b), when $Q \succeq 0$ we have $\|Q\|_1 = \tr Q$ and $\lambda_{\min}(Q) \ge 0$, so \eqref{eq:block-psd} follows immediately from \eqref{eq:block-herm}. (Independently, writing $Q = \begin{pmatrix} A & B^* \\ B & D \end{pmatrix} \succeq 0$ gives the positive block factorization $B = D^{1/2} K A^{1/2}$ with $\|K\|_{\op} \le 1$ \cite[Proposition~1.3.2]{bhatia1997}, whence Schatten H\"older and AM--GM give $\|B\|_1 \le \|D^{1/2}\|_2 \|K A^{1/2}\|_2 \le \sqrt{(\tr D)(\tr A)} \le \frac{1}{2}(\tr A + \tr D) = \frac{1}{2}\tr Q$.) Simultaneous equality in \eqref{eq:block-psd} holds on any two orthogonal $k$-dimensional subspaces for $Q = \frac{q}{2}\begin{pmatrix} I_k & -I_k \\ -I_k & I_k \end{pmatrix}$ ($q > 0$), where $\tr Q = kq$, $\lambda_{\max}(Q) = q$, $\|B\|_1 = kq/2$, and $\|B\|_{\op} = q/2$.
+\end{proof}
+
+\section{Sharp robust routing speed limits and degree certificates}
+
+\begin{theorem}[One transition costs Wigner--Smith action and peak delay]\label{thm:one-arc}
+Let $1 \le k \le m \le N$, let $J : \C^m \to \C^N$ and $V : \C^k \to \C^m$ be isometries, and let $S : I \to U(N)$ be an absolutely continuous unitary path on a closed interval $I = [\theta_0, \theta_1]$ satisfying $Q(\theta) \succeq 0$ a.e.\ on $I$. Suppose the endpoints $p, s \in \{\theta_0, \theta_1\}$ (in either order) obey the leakage bounds \eqref{eq:leakages} for complementary output projections \eqref{eq:sectors}. With $\alpha = \alpha(\varepsilon_p, \varepsilon_s)$ from \eqref{eq:alpha},
+\begin{equation}\label{eq:arc-integrals}
+\int_I \tr Q(\theta)\,d\theta \ge 2k\alpha, \qquad
+\int_I \lambda_{\max}(Q(\theta))\,d\theta \ge 2\alpha.
+\end{equation}
+If $\Delta = |I| = \theta_1 - \theta_0 > 0$, then
+\begin{equation}\label{eq:arc-peaks}
+\esssup_{\theta \in I} \tr Q(\theta) \ge \frac{2k\alpha}{\Delta}, \qquad
+\esssup_{\theta \in I} \lambda_{\max}(Q(\theta)) \ge \frac{2\alpha}{\Delta}.
+\end{equation}
+When $S \in C^1(I)$ (in particular, for every causal rational inner matrix), $\esssup_{\theta \in I}$ coincides with $\max_{\theta \in I}$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:endpoint}, every canonical angle $\beta_j$ ($1 \le j \le k$) between $\mathcal{X}(\theta_0)$ and $\mathcal{X}(\theta_1)$ satisfies $\beta_j \ge \alpha$. Lemma~\ref{lem:grassmann} therefore yields $k\alpha \le \sum_{j=1}^k \beta_j \le L_1(\mathcal{X}; I)$ and $\alpha \le \max_j \beta_j \le L_\infty(\mathcal{X}; I)$. Integrating the pointwise a.e.\ inequalities of Lemma~\ref{lem:block}(b) over $I$ gives
+\[
+2k\alpha \le 2\int_I \|B(\theta)\|_1\,d\theta \le \int_I \tr Q(\theta)\,d\theta, \qquad
+2\alpha \le 2\int_I \|B(\theta)\|_{\op}\,d\theta \le \int_I \lambda_{\max}(Q(\theta))\,d\theta,
+\]
+proving \eqref{eq:arc-integrals}. For $\Delta > 0$, $\int_I f(\theta)\,d\theta \le \Delta \cdot \esssup_{\theta\in I} f(\theta)$ for every nonnegative measurable $f \in L^1(I)$, which yields \eqref{eq:arc-peaks}.
+\end{proof}
+
+Because the proof of Theorem~\ref{thm:one-arc} is symmetric under reversing the orientation of $I$ (pass-to-stop or stop-to-pass), costs add across any collection of arcs whose interiors do not overlap.
+
+\begin{theorem}[Additive routing-action law]\label{thm:additive}
+Let $S : \T \to U(N)$ be absolutely continuous with $Q(\theta) \succeq 0$ a.e.\ on $\T$. Let $I_1, \dots, I_L \subset \T$ ($L \ge 1$) be pairwise interior-disjoint closed arcs ($I_\ell^\circ \cap I_{\ell'}^\circ = \emptyset$ for $\ell \ne \ell'$). Suppose on each arc $I_\ell$ the fixed rank-$k$ input subspace transitions between complementary sectors \eqref{eq:sectors} (in either orientation) with amplitude leakages $\varepsilon_{p,\ell}, \varepsilon_{s,\ell} \in [0,1]$, and set $\alpha_\ell = \alpha(\varepsilon_{p,\ell}, \varepsilon_{s,\ell})$. Then
+\begin{equation}\label{eq:additive}
+\int_{\bigcup_{\ell=1}^L I_\ell} \tr Q(\theta)\,d\theta \ge 2k \sum_{\ell=1}^L \alpha_\ell,
+\end{equation}
+and every arc $I_\ell$ individually satisfies $\int_{I_\ell} \lambda_{\max}(Q(\theta))\,d\theta \ge 2\alpha_\ell$ together with the essential-supremum peak bounds \eqref{eq:arc-peaks}.
+\end{theorem}
+
+\begin{proof}
+Because shared endpoints have Lebesgue measure zero, $\int_{\bigcup_{\ell=1}^L I_\ell} \tr Q\,d\theta = \sum_{\ell=1}^L \int_{I_\ell} \tr Q\,d\theta$. Applying Theorem~\ref{thm:one-arc} to each $I_\ell$ and summing yields \eqref{eq:additive}.
+\end{proof}
+
+Theorems~\ref{thm:one-arc} and \ref{thm:additive} require no rationality assumption. For causal rational inner networks, the Wigner--Smith phase-volume identity converts total trace action into the integer McMillan degree. Specifically, if $S(z)$ is a causal rational inner $N \times N$ matrix function (analytic on $\overline{\D}$, all poles strictly outside $\overline{\D}$, unitary on $\T$) of McMillan degree $n \in \N_0$, Blaschke--Potapov factorization \cite{potapov1955,mcmillan1952,wigner1955,smith1960} yields the exact winding law
+\begin{equation}\label{eq:winding}
+\frac{1}{2\pi} \int_{-\pi}^{\pi} \tr Q(\theta)\,d\theta = \wind_\T \det S = \degMcM S = n.
+\end{equation}
+
+\begin{corollary}[Robust McMillan-degree certificate]\label{cor:degree}
+Let $S(z)$ be a causal rational inner $N \times N$ matrix function (analytic on $\overline{\D}$, unitary on $\T$) of McMillan degree $n \in \N_0$, and let $1 \le k \le m \le N$ with isometries $J, V$ as in \eqref{eq:frame}. Under the hypotheses of Theorem~\ref{thm:additive},
+\begin{equation}\label{eq:degree-general}
+n \ge \left\lceil \frac{k}{\pi} \sum_{\ell=1}^L \alpha_\ell \right\rceil \ge \frac{k}{\pi} \sum_{\ell=1}^L \alpha_\ell.
+\end{equation}
+In particular, if $M \ge 1$ pass points and $M$ stop points occur in strict cyclic alternation around $\T$ with uniform leakages $\varepsilon_p, \varepsilon_s \in [0,1]$, the $L = 2M$ intervening closed arcs are pairwise interior-disjoint, so
+\begin{equation}\label{eq:degree-alt}
+n \ge \left\lceil \frac{2Mk}{\pi}\Bigl[\frac{\pi}{2} - \arcsin\varepsilon_p - \arcsin\varepsilon_s\Bigr]_+ \right\rceil \ge \frac{2Mk}{\pi}\,\alpha(\varepsilon_p, \varepsilon_s).
+\end{equation}
+At exact routing ($\varepsilon_p = \varepsilon_s = 0$), \eqref{eq:degree-alt} recovers $n \ge Mk$.
+\end{corollary}
+
+\begin{proof}
+Since $Q(\theta) \succeq 0$ everywhere on $\T$ and $\bigcup_{\ell=1}^L I_\ell \subseteq \T$, combining \eqref{eq:additive} with \eqref{eq:winding} gives $2\pi n = \int_\T \tr Q\,d\theta \ge 2k \sum_{\ell=1}^L \alpha_\ell$. Dividing by $2\pi$ and using $n \in \N_0$ yields \eqref{eq:degree-general}. Setting $L = 2M$ and $\alpha_\ell = \alpha(\varepsilon_p, \varepsilon_s)$ produces \eqref{eq:degree-alt}.
+\end{proof}
+
+When $(\varepsilon_p, \varepsilon_s)$ approaches the cone-contact boundary $\varepsilon_p^2 + \varepsilon_s^2 \to 1^-$, $\alpha(\varepsilon_p,\varepsilon_s) \to 0^+$ and the action-based floor \eqref{eq:degree-alt} decreases linearly in $\alpha$. For rational inner networks, two elementary algebraic bounds remain active all the way up to the boundary $\varepsilon_p^2 + \varepsilon_s^2 < 1$, and on the interferometric subclass of Section~\ref{sec:equality} the full zero-error floor $n \ge Mk$ persists without any leakage degradation.
+
+\begin{proposition}[Complementary algebraic floors and interferometric persistence]\label{prop:algebraic-floors}
+Under the hypotheses of Corollary~\ref{cor:degree} with $M \ge 1$ strictly alternating pass/stop pairs and strictly admissible leakages ($\varepsilon_p^2 + \varepsilon_s^2 < 1$):
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \emph{Universal combined rational floor:}
+\begin{equation}\label{eq:combined-floor}
+n \ge \max\!\left\{k,\; M,\; \left\lceil \frac{2Mk}{\pi}\,\alpha(\varepsilon_p, \varepsilon_s)\right\rceil\right\}.
+\end{equation}
+\item \emph{Interferometric subclass rigidity:} If $N = 2k$, $J = I_{2k}$, $V = \begin{pmatrix} I_k \\ 0 \end{pmatrix}$, $R_A = \operatorname{diag}(I_k, 0)$, and $S(z) = H_k \operatorname{diag}(I_k, U(z)) H_k$ for any causal rational inner $k \times k$ matrix $U(z)$ of McMillan degree $n$ (with $H_k$ as in \eqref{eq:interferometer}), then $n \ge Mk$ holds for every strictly admissible pair $\varepsilon_p^2 + \varepsilon_s^2 < 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (a), the third term in \eqref{eq:combined-floor} is Corollary~\ref{cor:degree}. For $n \ge k$, take a minimal state-space realization $S(z) = D + C(z I_n - A)^{-1} B$ of McMillan degree $n$ \cite{mcmillan1952}. At any pass point $p$ and stop point $s$,
+\[
+S(s) - S(p) = C\bigl((e^{is} I_n - A)^{-1} - (e^{ip} I_n - A)^{-1}\bigr) B
+\]
+factors through $\C^n$, so $\rank(S(s) - S(p)) \le n$. If $n < k$, the $k$-dimensional input space $\ran(JV)$ intersects $\ker(S(s) - S(p))$ nontrivially, giving a unit vector $u \in \C^k$ with $w := X(p) u = X(s) u$. Then $1 = \|w\|^2 = \|R_A w\|^2 + \|R_B w\|^2 \le \varepsilon_s^2 + \varepsilon_p^2 < 1$, a contradiction; hence $n \ge k$.
+
+For $n \ge M$, fix any unit vector $v \in \C^k$ and let $d(z) = \det(z I_n - A)$ be the characteristic polynomial of degree $n$, which has no zeros on $\T$ because $S$ is analytic on $\overline{\D}$. Then $N(z) = d(z) S(z)$ is a matrix polynomial of degree at most $n$, and the routed signal power is
+\[
+f_v(\theta) := \|R_A X(\theta) v\|^2 = \frac{\|R_A N(e^{i\theta}) J V v\|^2}{|d(e^{i\theta})|^2}.
+\]
+Pick any threshold $c \in (\varepsilon_s^2, 1 - \varepsilon_p^2)$ (nonempty since $\varepsilon_p^2 + \varepsilon_s^2 < 1$). Then $T(\theta) := \|R_A N(e^{i\theta}) J V v\|^2 - c |d(e^{i\theta})|^2$ is a real trigonometric polynomial of degree at most $n$. At every pass point $p_j$, $f_v(p_j) \ge 1 - \varepsilon_p^2 > c$, so $T(p_j) > 0$; at every stop point $s_j$, $f_v(s_j) \le \varepsilon_s^2 < c$, so $T(s_j) < 0$. By the Intermediate Value Theorem, $T(\theta)$ has at least $2M$ distinct zeros on $\T$. Since a nonzero real trigonometric polynomial of degree at most $n$ has at most $2n$ zeros on $\T$, $2M \le 2n$, i.e., $n \ge M$.
+
+For (b), $G(\theta) = \frac{1}{2}(I_k + U(e^{i\theta}))$ and $C(\theta) = \frac{1}{2}(I_k - U(e^{i\theta}))$. Since $U$ is causal rational inner of degree $n$, its Wigner--Smith generator $Q_U(\theta) = -i U(e^{i\theta})^* \partial_\theta U(e^{i\theta}) \succeq 0$ has $\int_\T \tr Q_U\,d\theta = 2\pi n$, and the continuously unwrapped eigenphases $\phi_1(\theta) \le \cdots \le \phi_k(\theta)$ of $U(e^{i\theta})$ are nondecreasing almost everywhere with $\sum_{j=1}^k (\phi_j(\theta_0 + 2\pi) - \phi_j(\theta_0)) = 2\pi n$. At every pass point $p_r$, $\|C(p_r)\|_{\op} = \max_j |\sin(\phi_j(p_r)/2)| \le \varepsilon_p$, so every eigenphase lies in $A_p = [-2\arcsin\varepsilon_p, 2\arcsin\varepsilon_p] \pmod{2\pi}$. At every stop point $s_r$, $\|G(s_r)\|_{\op} = \max_j |\cos(\phi_j(s_r)/2)| \le \varepsilon_s$, so every eigenphase lies in $A_s = [\pi - 2\arcsin\varepsilon_s, \pi + 2\arcsin\varepsilon_s] \pmod{2\pi}$. Under strict admissibility, $2\arcsin\varepsilon_p + 2\arcsin\varepsilon_s < \pi$, so $A_p$ and $A_s$ are disjoint closed arcs on $\T$. Between each consecutive $p_r \to s_r \to p_{r+1}$, monotonicity forces every unwrapped eigenphase to advance from its sheet of $A_p$, strictly past the next sheet of $A_s$, into at least the next $2\pi$-shifted sheet of $A_p$. Over $M$ full cyclic alternations around $\T$, the $k$ eigenphases undergo a permutation with total advance at least $2\pi M k$, yielding $2\pi n \ge 2\pi M k$, i.e., $n \ge Mk$.
+\end{proof}
+
+Notice the exact synergy in \eqref{eq:combined-floor}: $n \ge k$ is independent of $M$, $n \ge M$ is independent of $k$, and ONLY the Wigner--Smith action bound $n \ge \lceil \frac{2Mk}{\pi}\alpha \rceil$ scales with the \emph{product} $Mk$ across arbitrary coupled passive architectures and nonrational AC paths. Conversely, when $k, M \ge 2$ and $\alpha$ is small (for instance $k=M=2$, $\varepsilon_p=\varepsilon_s=3/5$, where $\sin\alpha = 7/25$ and $8\alpha/\pi < 1$), $\max\{k, M\} = 2$ strictly improves upon $\lceil 2Mk\alpha/\pi \rceil = 1$.
+
+\begin{remark}[Why ordering replaces exactness]\label{rem:ordering}
+A degree-one interferometer $S_{1,1}(z)$ can exhibit arbitrarily many approximate pass points clustered near one exact pass point $z=1$ together with a single stop point at $z=-1$. Sample counts without ordering therefore yield no robust degree bound. Strict alternation forces $\mathcal{X}(\theta)$ to complete a macroscopic Grassmann excursion across every intervening arc, which is precisely what Theorem~\ref{thm:additive} accumulates.
+\end{remark}
+
+\begin{remark}[Signed-delay extension and the exact role of positivity]\label{rem:signed}
+For a general absolutely continuous unitary path $S : I \to U(N)$, $Q(\theta)$ is Hermitian a.e.\ but need not be positive semidefinite. Combining Lemmas~\ref{lem:endpoint}, \ref{lem:grassmann}, and \ref{lem:block}(a) directly yields the three sharp signed-delay laws:
+\begin{equation}\label{eq:signed-bounds}
+\int_I \|Q(\theta)\|_1\,d\theta \ge 2k\alpha, \qquad
+\int_I \bigl(\lambda_{\max}(Q(\theta)) - \lambda_{\min}(Q(\theta))\bigr)\,d\theta \ge 2\alpha, \qquad
+\int_I \|Q(\theta)\|_{\op}\,d\theta \ge \alpha.
+\end{equation}
+Thus positivity $Q \succeq 0$ is \emph{not} required for the factor of $2$ in the trace-norm bound $\int_I \|Q\|_1 \ge 2k\alpha$ (which follows universally from the unitary reflection $U = 2P_0 - I_N$). Rather, positivity $Q \succeq 0$ plays two exact, distinct roles: (i)~it replaces the absolute-eigenvalue trace norm $\|Q\|_1$ by $\tr Q$, unlocking the topological winding identity \eqref{eq:winding} (without positivity, opposite-signed eigenvalues can cancel in $\tr Q$ while $\|Q\|_1$ stays large); and (ii)~it enforces $\lambda_{\min}(Q) \ge 0$, collapsing the spectral spread $\lambda_{\max}(Q) - \lambda_{\min}(Q)$ to $\lambda_{\max}(Q)$ and thereby supplying the sharp factor of $2$ in the proper-delay bound $\int_I \lambda_{\max}(Q) \ge 2\alpha$ (versus the sharp factor $1$ in $\int_I \|Q\|_{\op} \ge \alpha$, saturated by the constant indefinite generator $Q = \begin{pmatrix} 0 & I_k \\ I_k & 0 \end{pmatrix}$).
+\end{remark}
+
+\section{Equality and optimality in every rank}\label{sec:equality}
+
+For integers $k \ge 1$ and $M \ge 1$, define the $2k \times 2k$ Hadamard splitter and interferometric scattering family
+\begin{equation}\label{eq:interferometer}
+H_k = \frac{1}{\sqrt{2}}\begin{pmatrix} I_k & I_k \\ I_k & -I_k \end{pmatrix}, \qquad
+S_{k,M}(z) = H_k \operatorname{diag}(I_k, z^M I_k) H_k.
+\end{equation}
+Clearly $S_{k,M}$ is a causal rational inner $2k \times 2k$ matrix function of McMillan degree $n = Mk$ (all $Mk$ zeros lie at $z = 0$, all poles at $\infty$). Taking $J = I_{2k}$, $V = \begin{pmatrix} I_k \\ 0 \end{pmatrix}$, $R_A = \operatorname{diag}(I_k, 0)$, and $R_B = \operatorname{diag}(0, I_k)$, the signal and loss blocks on the first $k$ inputs are
+\begin{equation}\label{eq:interferometer-blocks}
+G(z) = \frac{1 + z^M}{2} I_k, \qquad C(z) = \frac{1 - z^M}{2} I_k.
+\end{equation}
+On $z = e^{i\theta}$, the Wigner--Smith generator is constant and positive semidefinite:
+\begin{equation}\label{eq:interferometer-Q}
+Q_{k,M} = \frac{M}{2}\begin{pmatrix} I_k & -I_k \\ -I_k & I_k \end{pmatrix}, \qquad
+\tr Q_{k,M} = kM, \qquad \lambda_{\max}(Q_{k,M}) = M.
+\end{equation}
+
+\begin{proposition}[Local finite-error equality]\label{prop:local-eq}
+For every $k \ge 1$, every $M \ge 1$, and every strictly admissible error pair $(\varepsilon_p, \varepsilon_s) \in [0,1]^2$ satisfying $\varepsilon_p^2 + \varepsilon_s^2 < 1$ (so $\alpha = \alpha(\varepsilon_p, \varepsilon_s) > 0$), choose an arc $I = [\theta_p, \theta_s]$ whose interferometric phase $\phi = M\theta$ runs from
+\[
+\phi_p = 2\arcsin\varepsilon_p \qquad \text{to} \qquad \phi_s = \pi - 2\arcsin\varepsilon_s.
+\]
+Then the arc has strictly positive width $\Delta = \theta_s - \theta_p = 2\alpha / M > 0$, the endpoint leakages equal $(\varepsilon_p, \varepsilon_s)$ exactly, and all four inequalities in \eqref{eq:arc-integrals}--\eqref{eq:arc-peaks} hold with equality.
+\end{proposition}
+
+\begin{proof}
+From \eqref{eq:interferometer-blocks}, $\|C(e^{i\theta})\|_{\op} = |\sin(M\theta/2)|$ and $\|G(e^{i\theta})\|_{\op} = |\cos(M\theta/2)|$. Hence $\|C(e^{i\theta_p})\|_{\op} = \sin(\arcsin\varepsilon_p) = \varepsilon_p$ and $\|G(e^{i\theta_s})\|_{\op} = \cos(\pi/2 - \arcsin\varepsilon_s) = \varepsilon_s$. Moreover $\phi_s - \phi_p = \pi - 2\arcsin\varepsilon_p - 2\arcsin\varepsilon_s = 2\alpha > 0$, so $\Delta = 2\alpha/M > 0$. Using \eqref{eq:interferometer-Q},
+\[
+\int_I \tr Q_{k,M}\,d\theta = kM \cdot \frac{2\alpha}{M} = 2k\alpha, \qquad
+\int_I \lambda_{\max}(Q_{k,M})\,d\theta = M \cdot \frac{2\alpha}{M} = 2\alpha.
+\]
+Because both $\tr Q_{k,M}$ and $\lambda_{\max}(Q_{k,M})$ are constant on $I$, their maxima coincide with their averages $2k\alpha/\Delta = kM$ and $2\alpha/\Delta = M$, saturating \eqref{eq:arc-peaks} as well.
+\end{proof}
+
+At the degenerate cone-contact boundary $\varepsilon_p^2 + \varepsilon_s^2 = 1$ ($\alpha = 0$), the integral bounds \eqref{eq:arc-integrals} reduce to $0 \le \int_I \tr Q$ and $0 \le \int_I \lambda_{\max}(Q)$ (trivially saturated by the constant memoryless path $S(\theta) \equiv I_{2k}$), while the peak-delay bounds \eqref{eq:arc-peaks} require $\Delta > 0$ and also reduce to $0 \le \esssup \tr Q$.
+
+\begin{proposition}[Global exact equality]\label{prop:global-eq}
+For every $k \ge 1$ and $M \ge 1$, the $M$ points $z^M = 1$ are exact pass points ($\varepsilon_p = 0$) and the $M$ points $z^M = -1$ are exact stop points ($\varepsilon_s = 0$) of $S_{k,M}$ in strict cyclic alternation. Consequently \eqref{eq:degree-alt} gives $n \ge Mk$, matching $\degMcM S_{k,M} = Mk$ exactly, while the total trace action and every one of the $2M$ local trace and proper-delay inequalities in \eqref{eq:arc-integrals}--\eqref{eq:arc-peaks} are simultaneous equalities.
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_degree_and_equality.pdf}
+\caption{Left: certified fraction $2\alpha/\pi$ of the exact degree law $Mk$ as a function of amplitude leakage $\varepsilon$ for symmetric ($\varepsilon_p = \varepsilon_s = \varepsilon$, hitting cone contact at $\varepsilon = 1/\sqrt{2}$) and one-sided ($\varepsilon_s = 0$) tolerances. Right: finite-error equality arc $[\phi_p, \phi_s]$ of the interferometric family $S_{k,M}$ at $(\varepsilon_p, \varepsilon_s) = (0.25, 0.30)$; all four local bounds in \eqref{eq:arc-integrals}--\eqref{eq:arc-peaks} hold with equality on the shaded interval.}
+\label{fig:degree-equality}
+\end{figure}
+
+The bounds are therefore sharp in five independent senses: the coefficient in front of $M$, the coefficient in front of $k$, the exact functional dependence on $\alpha(\varepsilon_p, \varepsilon_s)$, local trace delay, and local largest proper delay. Figure~\ref{fig:degree-equality} illustrates both the global certified fraction and a local finite-error equality arc.
+
+\section{From noisy scattering data to a fail-closed certificate}\label{sec:tomography}
+
+Our inequalities can be evaluated directly from finite-precision boundary scattering data without pole fitting, analytic continuation, or knowledge of an internal realization. Suppose only the signal-sector block $G(\theta) = R_A S(\theta) J$ is measured on the selected input subspace $V$, yielding an empirical estimate $\widehat{G}(\theta) V$ with a known operator-norm uncertainty bound
+\begin{equation}\label{eq:tomo-err}
+\|(\widehat{G}(\theta) - G(\theta)) V\|_{\op} \le \eta_\theta \qquad (\eta_\theta \ge 0).
+\end{equation}
+At a nominal pass angle $p$ and stop angle $s$, compute the empirical singular-value quantities
+\[
+g_p = \sigma_{\min}(\widehat{G}(p) V), \qquad g_s = \|\widehat{G}(s) V\|_{\op},
+\]
+and define the fail-closed certified leakages
+\begin{equation}\label{eq:cert-leakages}
+\varepsilon_p^{\mathrm{cert}} = \sqrt{1 - \min\!\bigl\{1,\, [g_p - \eta_p]_+\bigr\}^2}, \qquad
+\varepsilon_s^{\mathrm{cert}} = \min\{1,\, g_s + \eta_s\}.
+\end{equation}
+
+\begin{proposition}[Fail-closed tomography certificate]\label{prop:tomography}
+Suppose the underlying scattering path $S : \T \to U(N)$ is an absolutely continuous unitary completion of $G(\theta) = R_A S(\theta) J$ ($J^* J = I_m$, $V^* V = I_k$), and \eqref{eq:tomo-err} holds at $p$ and $s$. Then the true leakages satisfy
+\[
+\|R_B X(p)\|_{\op} \le \varepsilon_p^{\mathrm{cert}}, \qquad
+\|R_A X(s)\|_{\op} \le \varepsilon_s^{\mathrm{cert}}, \qquad
+\alpha(\varepsilon_p^{\mathrm{cert}}, \varepsilon_s^{\mathrm{cert}}) \le \alpha(\varepsilon_p, \varepsilon_s).
+\]
+Consequently, setting $\alpha_{\mathrm{cert}} = \alpha(\varepsilon_p^{\mathrm{cert}}, \varepsilon_s^{\mathrm{cert}})$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \emph{General AC unitary completion:} the signed-delay bounds \eqref{eq:signed-bounds} hold with $\alpha_{\mathrm{cert}}$.
+\item \emph{Passive causal completion ($Q \succeq 0$ a.e.):} the positive trace-action, proper-delay, and essential-supremum peak bounds of Theorem~\ref{thm:one-arc} and Theorem~\ref{thm:additive} hold with $\alpha_{\mathrm{cert}}$.
+\item \emph{Causal rational inner completion (analytic on $\overline{\D}$, McMillan degree $n$):} for $M \ge 1$ alternating certified pass/stop pairs with $\alpha_{\mathrm{cert}} > 0$ (equivalently $(\varepsilon_p^{\mathrm{cert}})^2 + (\varepsilon_s^{\mathrm{cert}})^2 < 1$), the combined McMillan-degree floor \eqref{eq:combined-floor} holds with $\alpha_{\mathrm{cert}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Weyl's singular-value perturbation inequality \cite[Section~III.2]{bhatia1997}, $\sigma_{\min}(G(p)V) \ge [g_p - \eta_p]_+$ and $\|G(s)V\|_{\op} \le g_s + \eta_s$. Because $X(\theta) = S(\theta) JV$ is an isometry and $R_A + R_B = I_N$, $R_A R_B = 0$, we have $(R_B X(p))^* (R_B X(p)) = I_k - (G(p)V)^* (G(p)V)$ and $\|G(\theta)V\|_{\op} \le 1$. Thus $\sigma_{\min}(G(p)V) \in [\min\{1,[g_p-\eta_p]_+\}, 1]$, which gives
+\[
+\|R_B X(p)\|_{\op} = \sqrt{1 - \sigma_{\min}(G(p)V)^2} \le \varepsilon_p^{\mathrm{cert}}, \qquad
+\|R_A X(s)\|_{\op} = \|G(s)V\|_{\op} \le \varepsilon_s^{\mathrm{cert}}.
+\]
+Monotonicity of $\arcsin$ on $[0,1]$ ensures $\alpha(\varepsilon_p^{\mathrm{cert}}, \varepsilon_s^{\mathrm{cert}}) \le \alpha(\varepsilon_p, \varepsilon_s)$, and claims (a)--(c) follow directly from Remark~\ref{rem:signed}, Theorems~\ref{thm:one-arc}--\ref{thm:additive}, Corollary~\ref{cor:degree}, and Proposition~\ref{prop:algebraic-floors}.
+\end{proof}
+
+\emph{Exact rational witness.} Suppose measured tomography gives $g_p = 49/50$ with uncertainty $\eta_p = 1/50$, and $g_s = 1/5$ with $\eta_s = 1/10$. Then $[g_p - \eta_p]_+ = 24/25$, so by the exact Pythagorean triple $(7,24,25)$, $\varepsilon_p^{\mathrm{cert}} = \sqrt{1-(24/25)^2} = 7/25 = 0.28$ and $\varepsilon_s^{\mathrm{cert}} = 3/10 = 0.30$. Since $(7/25)^2 + (3/10)^2 = 49/625 + 9/100 = 421/2500 < 1$, strict admissibility holds with $\alpha_{\mathrm{cert}} = \pi/2 - \arcsin(7/25) - \arcsin(3/10) \approx 0.9822\text{ rad}$ ($2\alpha_{\mathrm{cert}}/\pi \approx 0.6253$), certifying nontrivial memory and peak-delay lower bounds cleanly from noisy boundary data (marked in Figure~\ref{fig:cone-audit}).
+
+\section{Implication for passive quantum reservoirs}\label{sec:reservoirs}
+
+In a linear passive bosonic quantum network, $S(e^{i\theta})$ routes bosonic input modes among output ports while preserving canonical commutation relations \cite{gough2009,gough2015}. Choose $R_A$ as the output sector coupled to an observed open quantum system and $R_B$ as an auxiliary or loss sector. A rank-$k$ bath subspace $\ran(JV)$ routed to $R_A$ at one frequency and to $R_B$ at another changes which environmental noise modes reach the system.
+
+Let $J_B(\omega) \succeq 0$ be the $m \times m$ bath spectral density matrix on the $m$ input ports embedded by $J$, bounded spectrally by $j_- I_m \preceq J_B(\omega) \preceq j_+ I_m$ ($0 \le j_- \le j_+$). In the weak-coupling Markovian interface \cite{davies1974}, the full signal-sector bath rate operator is $\Gamma_G(\omega) = G(\omega) J_B(\omega) G(\omega)^*$, while the contribution routed specifically through the selected rank-$k$ bath subspace $\ran(V) \subseteq \C^m$ is
+\begin{equation}\label{eq:reservoir-proj}
+\Gamma_{G,V}(\omega) := \bigl(G(\omega) V\bigr)\bigl(V^* J_B(\omega) V\bigr)\bigl(G(\omega) V\bigr)^*.
+\end{equation}
+Since $V^* V = I_k$, the compressed bath density obeys $j_- I_k \preceq V^* J_B(\omega) V \preceq j_+ I_k$.
+
+\begin{proposition}[Selected-subspace reservoir rate modulation]\label{prop:reservoir}
+Under \eqref{eq:sectors}--\eqref{eq:leakages} and $j_- I_m \preceq J_B(\omega) \preceq j_+ I_m$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item At a pass angle $p$ with $\varepsilon_p < 1$, $\rank(\Gamma_{G,V}(p)) \le k$, its $k$-th largest eigenvalue satisfies $\lambda_k(\Gamma_{G,V}(p)) \ge j_- (1 - \varepsilon_p^2)$ (and $\tr\Gamma_{G,V}(p) \ge k j_- (1 - \varepsilon_p^2)$).
+\item At a stop angle $s$, $\|\Gamma_{G,V}(s)\|_{\op} \le j_+ \varepsilon_s^2$ (and $\tr\Gamma_{G,V}(s) \le k j_+ \varepsilon_s^2$).
+\item When $m = k$ ($V \in U(k)$), $\Gamma_{G,V}(\omega) = \Gamma_G(\omega)$ identically. When $m > k$, the stop-point bound in \textup{(b)} applies strictly to $\Gamma_{G,V}(s)$ and does \emph{not} in general hold for the unprojected $\Gamma_G(s)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+At a pass point $p$, $(G(p)V)^* (G(p)V) = I_k - (R_B X(p))^* (R_B X(p)) \succeq (1-\varepsilon_p^2) I_k \succ 0$, so $G(p)V$ has $k$ singular values $\ge \sqrt{1-\varepsilon_p^2}$. Since $\Gamma_{G,V}(p) \succeq j_- (G(p)V)(G(p)V)^*$ and $(G(p)V)(G(p)V)^*$ shares the nonzero eigenvalues of $(G(p)V)^*(G(p)V)$, Weyl monotonicity yields $\lambda_k(\Gamma_{G,V}(p)) \ge j_-(1-\varepsilon_p^2)$ and $\tr\Gamma_{G,V}(p) \ge k j_-(1-\varepsilon_p^2)$. At a stop point $s$, $\Gamma_{G,V}(s) \preceq j_+ (G(s)V)(G(s)V)^*$, whence $\|\Gamma_{G,V}(s)\|_{\op} \le j_+ \|G(s)V\|_{\op}^2 \le j_+ \varepsilon_s^2$ and $\tr\Gamma_{G,V}(s) \le k j_+ \varepsilon_s^2$.
+
+For (c), when $m = k$, $V V^* = I_m$ gives $\Gamma_{G,V} = \Gamma_G$. When $m > k$, unselected bath inputs in $\ran(V)^\perp \subset \C^m$ are unconstrained by \eqref{eq:leakages}. Explicitly, take $N=4$, $m=2$, $k=1$, $J = [e_1, e_2]$, $V = [1, 0]^T$, $R_A = \operatorname{diag}(1,1,0,0)$, $R_B = \operatorname{diag}(0,0,1,1)$, $J_B = j_+ I_2$ ($j_+ > 0$), and unitary permutation $S(s)$ mapping $e_1 \mapsto e_3 \in \ran R_B$ and $e_2 \mapsto e_1 \in \ran R_A$. Then $G(s)V = 0$ ($\varepsilon_s = 0$, $\Gamma_{G,V}(s) = 0$), yet $(\Gamma_G(s))_{11} = j_+ > 0 = j_+ \varepsilon_s^2$.
+\end{proof}
+
+This gives a precise operational reading: switching a selected rank-$k$ quantum noise subspace back and forth across a spectral system--environment boundary $M$ times cannot be performed by a memoryless passive box; it incurs the compulsory Wigner--Smith action, peak-delay, and McMillan-degree costs of Section~4. While Proposition~\ref{prop:reservoir} uses the weak-coupling Davies interface \cite{davies1974}, the underlying scattering speed limits are completely independent of any Markov approximation. Here ``memory'' denotes internal dynamical degree and Wigner--Smith dwell time rather than dissipated thermodynamic work, aligning with the resource-boundary framework of \cite{eriksson2025cut} without importing broader thermodynamic conjectures into the theorem.
+
+\section{Formal verification, zero-float symbolic audit, and adversarial numerical tests}\label{sec:audit}
+
+The theorems in Sections~2--7 are proved analytically above. To prevent hidden algebraic slips, sign errors, or floating-point artifacts, our public repository at
+\[
+\text{\url{https://github.com/lluiseriksson/spectral-switch-wigner-smith-memory-v2}} \qquad (\text{tag \texttt{v1.0.0}})
+\]
+provides three strictly separated verification layers.
+
+\subsection{Layer 1: Standalone zero-Mathlib Lean 4.36.0 formalization}
+
+The file \texttt{lean/SpectralSwitchMemory.lean} (audited by \texttt{lean/AuditAxioms.lean}) compiles under Lean~4.36.0 with \texttt{-DwarningAsError=true}, zero external dependencies, zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}, and zero custom axioms (all 27 audited declarations depend only on Lean's standard logical kernel axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+
+To maintain complete transparency about formalization scope, the Lean~4 development machine-checks the exact algebraic, spectral, combinatorial, and counterexample backbone over exact integers $\mathbb{Z}$ and Gaussian integers $\mathbb{Z}[i]$ (clearing positive denominators), while continuous Lebesgue integration and metric-space curve length on $\Gr(k,\C^N)$ (Lemma~\ref{lem:grassmann} and \eqref{eq:winding}) remain analytic proofs in Sections~3--4. Specifically, the 27 audited Lean~4 declarations formally verify:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Cone geometry (Proposition~\ref{prop:admissible} \& Lemma~\ref{lem:endpoint}):} the polynomial non-overlap identity, Pythagorean overlap identity $\rho^2 + \sin^2\alpha = 1$, exact equivalence $0 < c_p c_s - \varepsilon_p\varepsilon_s \iff \varepsilon_p^2 + \varepsilon_s^2 < D^2$, and squared overlap monotonicity;
+\item \emph{Hermitian reflection, spectral spread, and PSD block bounds (Lemma~\ref{lem:block} \& Remark~\ref{rem:signed}):} the exact reflection identity $Q - U Q U = 2(B + B^*)$, the $2\times 2$ Hermitian spectral-spread bound $4|b|^2 \le (M-m)^2$ (without positivity), the PSD trace and operator-norm bounds $4|b|^2 \le (\tr Q)^2$ and $4|b|^2 \le q^2$, the rank-$k$ diagonalized block sum bound, the Pauli-$\sigma_x$ indefinite sharpness witness violating $2\|B\|_{\op} \le \|Q\|_{\op}$, and simultaneous saturation by the interferometric generator $Q_{1,M}$;
+\item \emph{Multi-arc additivity, degree certificates, and interferometric algebra (Theorems~\ref{thm:additive}, Corollary~\ref{cor:degree}, Propositions~\ref{prop:algebraic-floors}--\ref{prop:global-eq}):} induction over $L$ arcs, cleared-denominator robust degree inequality, exact recovery of $n \ge Mk$ at zero error, combined floor $\max\{k, M\}$, and exact unitarity and pass/stop identities for $G(z), C(z)$;
+\item \emph{Tomography fail-closed monotonicity and reservoir $m>k$ counterexample (Propositions~\ref{prop:tomography}--\ref{prop:reservoir}):} fail-closed Weyl inflation for both pass and stop leakages, projected reservoir rate inequalities, and the exact $N=4, m=2, k=1$ counterexample separating $\Gamma_{G,V}$ from $\Gamma_G$.
+\end{itemize}
+
+\subsection{Layer 2: AST-audited zero-float exact SymPy verifier}
+
+The script \texttt{verification/verify\_zero\_float.py}, audited by \texttt{tests/test\_zero\_float.py} (\texttt{pytest -W error}, 6/6 tests passing), passes a strict Python AST check forbidding all floating-point or complex literals, \texttt{float()}/\texttt{evalf()} calls, and \texttt{numpy}/\texttt{scipy}/\texttt{math} imports. Across 12 exact symbolic checks in SymPy, it verifies the trigonometric cone identities, $2\times 2$ and $4\times 4$ block reflection identities, exact symbolic calculation of $S_{k,M}(z)$ and $Q_{k,M}$ for $k \in \{1,2,3\}$ and $M \in \{1,2,3,5\}$, exact local finite-error saturation at $(\varepsilon_p,\varepsilon_s) = (3/5, 1/2)$, the exact Pythagorean tomography case $(7/25, 3/10)$, the $N=4, m=2, k=1$ reservoir counterexample, and the strict gap in Proposition~\ref{prop:algebraic-floors}(a) at $(k, M, \varepsilon_p, \varepsilon_s) = (2, 2, 3/5, 3/5)$.
+
+\subsection{Layer 3: Separated numerical adversarial stress-test suite}
+
+Clearly separated from the exact verifiers, \texttt{verification/numerical\_stress\_test.py} attacks the continuous and high-dimensional proof interfaces in floating-point arithmetic and records a frozen JSON ledger (\texttt{data/stress\_test\_ledger.json}), summarized in Table~\ref{tab:audit} and Figure~\ref{fig:cone-audit}. In particular, across 2,048 random dense complex PSD matrices ($N \in [3, 12]$), both $2\|B\|_1/\tr Q$ and $2\|B\|_{\op}/\lambda_{\max}(Q)$ approach $1$ ($0.999999$) without crossing it; across 2,048 indefinite complex Hermitian matrices, both $2\|B\|_1/\|Q\|_1$ ($0.966372$) and the spectral-spread ratio $2\|B\|_{\op}/(\lambda_{\max}-\lambda_{\min})$ ($0.995925$) remain $\le 1$, whereas the naive factor-2 ratio $2\|B\|_{\op}/\|Q\|_{\op}$ reaches $1.960926$, empirically confirming Remark~\ref{rem:signed}; and across 512 random causal Blaschke--Potapov products (up to 12 factors, $k \in \{1,2,3\}$), adaptive quadrature confirms both integrated bounds with worst ratio $0.996958 \le 1$.
+
+\begin{table}[t]
+\centering
+\caption{Separated numerical adversarial stress-test ledger (\texttt{data/stress\_test\_ledger.json}). All valid bound ratios must not exceed $1$; the indefinite naive $2\|B\|_{\op}/\|Q\|_{\op}$ diagnostic confirms failure of the factor $2$ without positivity (Remark~\ref{rem:signed}).}
+\label{tab:audit}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Audit suite & Trials / cases & Worst ratio & Status \\
+\midrule
+Finite-error equality arcs ($k\in\{1,2,4\}$, $M\in\{3,5,7\}$) & 15 & $1.000000$ & equality \\
+Exact cyclic interferometric families & 4 & $1.000000$ & equality \\
+Random dense PSD matrices: $2\|B\|_1 / \tr Q$ & 2,048 & $0.999999$ & pass \\
+Random dense PSD matrices: $2\|B\|_{\op} / \lambda_{\max}(Q)$ & 2,048 & $0.999999$ & pass \\
+Random indefinite Hermitian: $2\|B\|_1 / \|Q\|_1$ & 2,048 & $0.966372$ & pass \\
+Random indefinite Hermitian: $2\|B\|_{\op} / (\lambda_{\max}-\lambda_{\min})$ & 2,048 & $0.995925$ & pass \\
+Random indefinite Hermitian: naive $2\|B\|_{\op} / \|Q\|_{\op}$ & 2,048 & $1.960926$ & violates $1$ (expected) \\
+Random Blaschke--Potapov paths (trace action) & 512 & $0.996958$ & pass \\
+Random Blaschke--Potapov paths (proper-delay action) & 512 & $0.996958$ & pass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_cone_and_audit.pdf}
+\caption{Left: contour map of the certified fraction $2\alpha/\pi$ on the strictly admissible leakage quarter-disk $\varepsilon_p^2 + \varepsilon_s^2 < 1$ (Proposition~\ref{prop:admissible}), showing the exact Pythagorean tomography witness $(7/25, 3/10)$. Right: empirical distribution of bound-to-action ratios across 512 random causal Blaschke--Potapov scattering paths (up to 12 factors, $k \in \{1,2,3\}$); neither trace nor proper-delay ratios exceed the theoretical ceiling $1$.}
+\label{fig:cone-audit}
+\end{figure}
+
+\section{Relation to existing bounds and priority boundary}
+
+Every mathematical ingredient used here has a classical lineage. Wigner and Smith introduced phase and lifetime delay matrices \cite{wigner1955,smith1960}; modern multiport formulations connect the Wigner--Smith operator to stored field energy and frequency sensitivity \cite{patel2021}. Canonical angles and unitarily invariant Grassmann metrics are established matrix geometry \cite{qiu2005,edelman1998}, and McMillan degree and Blaschke--Potapov factorization belong to classical realization theory \cite{mcmillan1952,potapov1955,alpay2016}. Geometric quantum speed limits provide a natural time-domain analogy \cite{anandan1990}.
+
+Nearby network and control theories address distinct problems. Bode--Fano bounds integrate logarithmic reflection mismatch against load-dependent poles, with multiport generalizations for broadband matching \cite{fano1950,chen1989}. Tangential and boundary interpolation prescribe complex values or angular derivatives and study solvability or minimal degree \cite{ball1990,ball2017,bolotnikov2017}. Quantum filter functions quantify noise transfer for specified control protocols \cite{cerfontaine2021}. None of those sources states the leakage-only frequency-domain chain
+\[
+\text{approximate complementary routing} \implies \text{Grassmann motion} \implies \text{Wigner--Smith action} \implies \text{McMillan degree}
+\]
+with the sharp constants of Theorems~\ref{thm:one-arc}--\ref{thm:additive}, Corollary~\ref{cor:degree}, and Proposition~\ref{prop:algebraic-floors}, nor the sharp local finite-error saturation of Proposition~\ref{prop:local-eq}. This is our specific novelty claim; we do not claim new Grassmann geometry, a new Wigner--Smith definition, a replacement for Bode--Fano theory, or a general solution of robust rational interpolation.
+
+Within the author's own AIRR series, noncommuting matrix-polynomial filters supplied an irreducible channel-mixing construction \cite{eriksson2026fir}; passive reservoir filtering converted that amplitude gap into a squared decoherence-rate gap with a dwell-time price \cite{eriksson2026decoherence}; and the exact calibration-memory law established a universal rational-inner degree bound from lossless transmission zeros \cite{eriksson2026lossless}. The present work removes the exact-zero requirement for ordered pass/stop boundary data and extends the local speed limits beyond rational networks to all absolutely continuous passive unitary paths.
+
+\section{Scope, failure modes, and open problems}
+
+\begin{limitation}[Positive Wigner--Smith class]\label{lim:pos}
+Arbitrary absolutely continuous unitary scattering paths can have signed proper delays. As established in Lemma~\ref{lem:block} and Remark~\ref{rem:signed}, the trace-norm bound $\int_I \|Q\|_1 \ge 2k\alpha$ and the spectral-spread bound $\int_I (\lambda_{\max}(Q)-\lambda_{\min}(Q)) \ge 2\alpha$ remain valid without positivity, whereas positivity $Q \succeq 0$ (satisfied by all causal rational inner matrices analytic on $\overline{\D}$) is required both to replace $\|Q\|_1$ by the topological trace $\tr Q$ in \eqref{eq:winding} and to sharpen the proper-delay factor from $1$ to $2$ via $\lambda_{\min}(Q) \ge 0$.
+\end{limitation}
+
+\begin{limitation}[Fixed input subspace]\label{lim:fixed}
+The same rank-$k$ input subspace $\ran(JV)$ is tracked along each certified arc. If input directions may vary adversarially from sample to sample, the network need not move a common subspace, and an additional input-transport term would be required.
+\end{limitation}
+
+\begin{limitation}[Complementary output sectors]\label{lim:sectors}
+The clean angle formula \eqref{eq:alpha} uses $R_A + R_B = I_N$. Unmonitored ports may be absorbed into either sector; if left outside both, their leakage must be bounded separately in a three-sector angle estimate.
+\end{limitation}
+
+\begin{limitation}[Dynamical degree is not hardware energy]\label{lim:energy}
+McMillan degree, trace delay, and proper delay quantify dynamical memory. They do not by themselves fix fabrication volume, cryogenic load, initialization cost, or dissipated thermodynamic work without a physical realization model.
+\end{limitation}
+
+\begin{openproblem}[Exact global finite-error degree floor for general coupled networks]\label{op:global}
+Propositions~\ref{prop:local-eq} and \ref{prop:global-eq} establish exact sharpness of all four local finite-error delay bounds and the global zero-error law $n \ge Mk$, while Proposition~\ref{prop:algebraic-floors}(b) proves that $n \ge Mk$ persists at every strictly admissible leakage across the interferometric subclass $H_k \operatorname{diag}(I_k, U(z)) H_k$. For general coupled causal rational inner networks with $k \ge 2$, $M \ge 2$, and nonzero leakages $0 < \varepsilon_p^2 + \varepsilon_s^2 < 1$, Proposition~\ref{prop:algebraic-floors}(a) brackets the exact minimal degree by
+\[
+\max\!\left\{k,\; M,\; \left\lceil \frac{2Mk}{\pi}\,\alpha(\varepsilon_p, \varepsilon_s)\right\rceil\right\} \;\le\; n_{\min}(k, M, \varepsilon_p, \varepsilon_s) \;\le\; Mk.
+\]
+Determining whether $n_{\min}(k, M, \varepsilon_p, \varepsilon_s)$ can drop strictly below $Mk$ for coupled architectures (or whether a global topological/monotone-phase obstruction forces $n_{\min} = Mk$ universally) remains open.
+\end{openproblem}
+
+Additional natural extensions include measure-valued Wigner--Smith bounds for singular inner factors, multi-sector routing over target-subspace graphs, statistical confidence envelopes for reconstructed operator norms, and classifying all rational inner realizations that saturate the local equalities (which must simultaneously trace a Grassmann geodesic and saturate both inequalities of Lemma~\ref{lem:block}(b)).
+
+\section{Conclusion}
+
+Approximate spectral routing carries a compulsory memory cost. Whenever a fixed rank-$k$ input subspace switches between complementary output sectors with amplitude leakages $\varepsilon_p, \varepsilon_s$ satisfying $\varepsilon_p^2 + \varepsilon_s^2 < 1$, it must traverse a robust canonical angle $\alpha = [\pi/2 - \arcsin\varepsilon_p - \arcsin\varepsilon_s]_+ > 0$. Every passive absolutely continuous unitary path ($Q \succeq 0$ a.e.) must spend at least $2k\alpha$ of Wigner--Smith trace action and $2\alpha$ of largest-proper-delay action on the arc, with corresponding essential-supremum peak-delay floors $2k\alpha/\Delta$ and $2\alpha/\Delta$. Disjoint transitions add, and for causal rational inner networks of McMillan degree $n$, $M$ alternating pass/stop pairs certify
+\[
+n \ge \max\!\left\{k,\; M,\; \left\lceil \frac{2Mk}{\pi}\,\alpha(\varepsilon_p, \varepsilon_s)\right\rceil\right\}.
+\]
+The zero-error global law $n \ge Mk$ and all four local finite-error delay laws are exactly saturated in every rank by the interferometric family $S_{k,M}$. Evaluated solely from noisy boundary scattering measurements via the fail-closed tomography rule, these bounds bridge exact topological zero-counting laws and finite-error laboratory calibrations while remaining completely architecture-independent.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

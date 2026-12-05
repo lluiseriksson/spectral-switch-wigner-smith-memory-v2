@@ -1,0 +1,29 @@
+import SpectralSwitchMemory
+
+#print axioms SpectralSwitchMemory.GInt.normSq_nonneg
+#print axioms SpectralSwitchMemory.GInt.normSq_conj
+#print axioms SpectralSwitchMemory.GInt.normSq_mul
+#print axioms SpectralSwitchMemory.GInt.mul_conj
+#print axioms SpectralSwitchMemory.GInt.parallelogram_normSq
+#print axioms SpectralSwitchMemory.cone_nonoverlap_algebraic_identity
+#print axioms SpectralSwitchMemory.endpoint_overlap_pythagorean
+#print axioms SpectralSwitchMemory.strict_admissibility_iff_sum_sq_lt
+#print axioms SpectralSwitchMemory.overlap_bound_monotone_sq
+#print axioms SpectralSwitchMemory.Herm2.reflection_extracts_off_diag
+#print axioms SpectralSwitchMemory.Herm2.psd_off_diag_le_half_trace_sq
+#print axioms SpectralSwitchMemory.Herm2.herm_off_diag_le_half_spread_sq
+#print axioms SpectralSwitchMemory.Herm2.psd_off_diag_le_half_lmax_sq
+#print axioms SpectralSwitchMemory.Herm2.pauliX_indefinite_sharpness
+#print axioms SpectralSwitchMemory.Herm2.interferometricScaledQ_saturates_all
+#print axioms SpectralSwitchMemory.rank_k_trace_block_bound
+#print axioms SpectralSwitchMemory.additive_multi_arc_action
+#print axioms SpectralSwitchMemory.robust_degree_law_cleared
+#print axioms SpectralSwitchMemory.zero_error_degree_law
+#print axioms SpectralSwitchMemory.combined_degree_floor
+#print axioms SpectralSwitchMemory.interferometric_unitarity
+#print axioms SpectralSwitchMemory.interferometric_exact_pass
+#print axioms SpectralSwitchMemory.interferometric_exact_stop
+#print axioms SpectralSwitchMemory.tomography_pass_leakage_fail_closed
+#print axioms SpectralSwitchMemory.tomography_stop_leakage_fail_closed
+#print axioms SpectralSwitchMemory.reservoir_projected_rate_bounds
+#print axioms SpectralSwitchMemory.unprojected_reservoir_counterexample_m2_k1

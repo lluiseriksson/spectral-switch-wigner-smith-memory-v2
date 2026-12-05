@@ -1,0 +1,14 @@
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.olean
+paper_unstamped.pdf
+audit_pdf.py
+__pycache__/
+.pytest_cache/
+*.pyc
