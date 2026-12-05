@@ -232,14 +232,15 @@ def verify_tomography_and_reservoir() -> dict[str, bool]:
 
 
 def verify_algebraic_degree_floors() -> dict[str, bool]:
-    """Verify Proposition 4.4 algebraic degree floor checks (rank bound and trig degree)."""
-    # Rank bound for a minimal degree-n realization S(z) = D + C (zI - A)^{-1} B:
-    # S(s) - S(p) = C ((sI - A)^{-1} - (pI - A)^{-1}) B factors through C^n, so rank <= n.
+    """Verify Proposition 4.4 algebraic degree floor checks (disk realization rank bound and trig degree)."""
+    # Rank bound for a causal disk minimal degree-n realization S(z) = D + z C (I_n - z A)^{-1} B:
+    # S(e^{is}) - S(e^{ip}) = C (e^{is}(I - e^{is} A)^{-1} - e^{ip}(I - e^{ip} A)^{-1}) B
+    # factors through C^n (covering poles at infinity such as S_{k,M}(z), where A is nilpotent).
     # Verify symbolically on n=1, N=4 realization:
-    s_sym, p_sym, a_sym = sp.symbols("s p a")
+    zs, zp, a_sym = sp.symbols("zs zp a")
     C = sp.Matrix([[1], [2], [-1], [3]])
     B = sp.Matrix([[2, -1, 4, 1]])
-    diff_S = C * (1 / (s_sym - a_sym) - 1 / (p_sym - a_sym)) * B
+    diff_S = C * (zs / (1 - zs * a_sym) - zp / (1 - zp * a_sym)) * B
     rank_ok = diff_S.rank() == 1
 
     # Verify exact combined floor for (k=2, M=2, ep=3/5, es=3/5):
